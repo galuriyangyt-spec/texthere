@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TEXT HERE Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#0e0e0e;
+  color:#fff;
+  height:100vh;
+  overflow:hidden;
+}
+
+#particles-js{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:360px;
+  background:#1a1a1a;
+  margin:80px auto;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 0 25px rgba(0,0,0,0.9);
+}
+
+.title{
+  text-align:center;
+  font-size:26px;
+  color:#ffd400;
+  font-weight:bold;
+}
+
+.sub{
+  text-align:center;
+  color:#aaa;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+label{
+  color:#ffd400;
+  font-size:14px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  margin-bottom:12px;
+  background:#2b2b2b;
+  border:none;
+  border-radius:5px;
+  color:#fff;
+}
+
+.remember{
+  display:flex;
+  align-items:center;
+  color:#00ff7f;
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.remember input{
+  width:auto;
+  margin-right:6px;
+}
+
+.btn{
+  width:100%;
+  padding:12px;
+  font-size:16px;
+  border:none;
+  border-radius:6px;
+  margin-top:8px;
+  cursor:pointer;
+}
+
+.verify{
+  background:#ff8c00;
+  color:white;
+}
+
+.close{
+  background:#ff4040;
+  color:white;
+}
+
+.status{
+  text-align:center;
+  margin-top:15px;
+  color:#ffd400;
+}
+
+.footer{
+  text-align:center;
+  margin-top:20px;
+  font-size:12px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="container">
+  <div class="title">TEXT HERE LOGIN</div>
+  <div class="sub">Login Key Required</div>
+
+  <label>LICENSE KEY</label>
+  <input type="text" id="key" placeholder="Enter your key">
+
+  <div class="remember">
+    <input type="checkbox" id="remember">
+    Remember my key
+  </div>
+
+  <button class="btn verify" onclick="verifyKey()">VERIFY KEY</button>
+  <button class="btn close" onclick="closeApp()">CLOSE</button>
+
+  <div class="status" id="status">Waiting...</div>
+
+  <div class="footer">TEXT HERE © 2025 | KURO LOGIN</div>
+</div>
+
+<script>
+window.onload = function(){
+  let k = localStorage.getItem("login_key");
+  if(k){
+    document.getElementById("key").value = k;
+    document.getElementById("remember").checked = true;
+  }
+}
+
+function verifyKey(){
+  let key = document.getElementById("key").value;
+  let status = document.getElementById("status");
+
+  if(key === ""){
+    status.innerHTML = "❌ Key required";
+    return;
+  }
+
+  status.innerHTML = "⏳ Verifying key...";
+
+  setTimeout(()=>{
+    if(key === "TEXT-1234"){
+      status.innerHTML = "✅ Login Successful";
+      if(document.getElementById("remember").checked){
+        localStorage.setItem("login_key", key);
+      }
+    }else{
+      status.innerHTML = "❌ Invalid Key";
+    }
+  },2000);
+}
+
+function closeApp(){
+  document.getElementById("status").innerHTML = "App Closed";
+}
+</script>
+
+<script>
+particlesJS("particles-js",{
+  particles:{
+    number:{value:60},
+    color:{value:"#ffd400"},
+    size:{value:3},
+    line_linked:{
+      enable:true,
+      distance:120,
+      color:"#ffd400",
+      opacity:0.4
+    },
+    move:{enable:true,speed:2}
+  }
+});
+</script>
+
+</body>
+</html>
